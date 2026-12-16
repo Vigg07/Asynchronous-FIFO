@@ -1,4 +1,4 @@
-# Asynchronous FIFO using SystemVerilog
+# Asynchronous FIFO
 
 ## Overview
 
