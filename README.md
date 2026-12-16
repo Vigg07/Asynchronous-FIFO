@@ -28,6 +28,50 @@ This project implements a parameterized Asynchronous FIFO in SystemVerilog for d
 
 ## RTL Architecture
 
+## Block Diagram
+
+```mermaid
+flowchart TD
+
+    subgraph WR["Write Clock Domain"]
+        WP["Write Pointer & Full Detection"]
+        RS["Read Pointer Synchronizer<br/>2-Stage Flip-Flops"]
+    end
+
+    subgraph RD["Read Clock Domain"]
+        RP["Read Pointer & Empty Detection"]
+        WS["Write Pointer Synchronizer<br/>2-Stage Flip-Flops"]
+    end
+
+    MEM["Dual-Clock FIFO Memory"]
+
+    WDATA["wr_data"] --> MEM
+    MEM --> RDATA["rd_data"]
+
+    WEN["wr_en"] --> WP
+    REN["rd_en"] --> RP
+
+    WP -->|wr_addr| MEM
+    RP -->|rd_addr| MEM
+
+    WP -->|wr_gray| WS
+    WS -->|wr_gray_sync| RP
+
+    RP -->|rd_gray| RS
+    RS -->|rd_gray_sync| WP
+
+    WP --> FULL["full"]
+    RP --> EMPTY["empty"]
+
+    WCLK["wr_clk"] --> WP
+    WCLK --> RS
+    WCLK --> MEM
+
+    RCLK["rd_clk"] --> RP
+    RCLK --> WS
+    RCLK --> MEM
+```
+
 | Module | Description |
 |---|---|
 | `async_fifo.sv` | Top-level module integrating all submodules |
