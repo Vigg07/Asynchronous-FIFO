@@ -52,7 +52,3 @@ Write operations are restricted when the FIFO is full, and read operations are r
 - FIFO depth must be a power of two and at least 4.
 - Read and write resets must be coordinated.
 - Appropriate CDC timing constraints are required for physical implementation.
-
-## License
-
-This project is licensed under the MIT License.
