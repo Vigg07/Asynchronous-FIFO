@@ -28,7 +28,7 @@ This project implements a parameterized Asynchronous FIFO in SystemVerilog for d
 
 ## RTL Architecture
 
-## Block Diagram
+### Block Diagram
 
 ```mermaid
 flowchart TD
